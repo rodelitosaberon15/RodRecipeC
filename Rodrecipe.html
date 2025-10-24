@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rod Recipes - All in One</title>
+  <style>
+    body {font-family: Arial, sans-serif; margin:0; padding:0; background:#f5f5f5;}
+    nav {background:#ff7043; color:white; display:flex; justify-content:space-between; align-items:center; padding:10px 20px;}
+    .logo {font-size:1.5em; font-weight:bold;}
+    .nav-links {list-style:none; display:flex; margin:0; padding:0;}
+    .nav-links li {margin:0 10px;}
+    .nav-links a, .nav-links button {
+      color:white; text-decoration:none; font-size:16px; padding:5px 10px; background:none; border:none; cursor:pointer;
+    }
+    .nav-links a:hover, .nav-links button:hover {background:#e65c2e; border-radius:4px;}
+    .box {background:white; max-width:400px; margin:40px auto; padding:20px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+    button {background:#ff7043; color:white; border:none; padding:10px; width:100%; margin-top:10px; cursor:pointer;}
+    button:hover {background:#e65c2e;}
+    h2 {color:#ff7043;}
+    main {max-width:900px; margin:20px auto; padding:20px; background:white; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+    .recipe {border:1px solid #ddd; padding:15px; margin-bottom:15px; border-radius:6px;}
+    footer {background:#333; color:white; text-align:center; padding:10px; margin-top:20px;}
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Rod Recipes</div>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showHome()">Home</a></li>
+      <li><button onclick="logout()">Logout</button></li>
+    </ul>
+  </nav>
+
+  <div class="box" id="loginBox">
+    <h2>Login</h2>
+    <input type="text" id="loginUser" placeholder="Username"><br><br>
+    <input type="password" id="loginPass" placeholder="Password"><br>
+    <button onclick="login()">Login</button>
+    <p>No account? <a href="#" onclick="showSignup()">Sign up here</a></p>
+  </div>
+
+  <div class="box" id="signupBox" style="display:none;">
+    <h2>Sign Up</h2>
+    <input type="text" id="signupUser" placeholder="Choose Username"><br><br>
+    <input type="password" id="signupPass" placeholder="Choose Password"><br>
+    <button onclick="signup()">Sign Up</button>
+    <p>Already have an account? <a href="#" onclick="showLogin()">Login here</a></p>
+  </div>
+
+  <div id="homeBox" style="display:none;">
+    <header>
+      <h1>Rod Recipe Collection</h1>
+      <h3>Welcome, <span id="userDisplay"></span> 🎉</h3>
+    </header>
+    <main>
+      <h2>Add a New Recipe</h2>
+      <form id="recipeForm">
+        <label for="title">Recipe Name</label>
+        <input type="text" id="title" required>
+        <label for="ingredients">Ingredients</label>
+        <textarea id="ingredients" rows="3" required></textarea>
+        <label for="steps">Steps</label>
+        <textarea id="steps" rows="3" required></textarea>
+        <button type="submit">Add Recipe</button>
+      </form>
+      <h2>Recipes</h2>
+      <div id="recipeList">
+        <div class="recipe">
+          <h3>Spaghetti Carbonara</h3>
+          <p><strong>Ingredients:</strong> blank</p>
+          <p><strong>Steps:</strong> blank</p>
+        </div>
+        <div class="recipe">
+          <h3>Chocolate Cake</h3>
+          <p><strong>Ingredients:</strong> blank</p>
+          <p><strong>Steps:</strong> blank</p>
+        </div>
+        <div class="recipe">
+          <h3>Caesar Salad</h3>
+          <p><strong>Ingredients:</strong> blank</p>
+          <p><strong>Steps:</strong> blank</p>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <p>&copy; 2025 Rod Recipe Collection</p>
+    </footer>
+  </div>
+
+  <script>
+    function showSignup() {
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("signupBox").style.display = "block";
+      document.getElementById("homeBox").style.display = "none";
+    }
+
+    function showLogin() {
+      document.getElementById("signupBox").style.display = "none";
+      document.getElementById("loginBox").style.display = "block";
+      document.getElementById("homeBox").style.display = "none";
+    }
+
+    function showHome() {
+      if(localStorage.getItem("username")){
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("signupBox").style.display = "none";
+        document.getElementById("homeBox").style.display = "block";
+      } else {
+        alert("Please login first!");
+      }
+    }
+
+    function signup() {
+      const user = document.getElementById("signupUser").value;
+      const pass = document.getElementById("signupPass").value;
+      if(user && pass){
+        localStorage.setItem("username", user);
+        localStorage.setItem("password", pass);
+        document.getElementById("userDisplay").innerText = user;
+        document.getElementById("signupBox").style.display = "none";
+        document.getElementById("homeBox").style.display = "block";
+      } else {
+        alert("Please enter username and password");
+      }
+    }
+
+    function login() {
+      const user = document.getElementById("loginUser").value;
+      const pass = document.getElementById("loginPass").value;
+      const savedUser = localStorage.getItem("username");
+      const savedPass = localStorage.getItem("password");
+      if(user === savedUser && pass === savedPass){
+        document.getElementById("userDisplay").innerText = user;
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("homeBox").style.display = "block";
+      } else {
+        alert("Invalid login. Try signing up first!");
+      }
+    }
+
+    function logout() {
+      document.getElementById("homeBox").style.display = "none";
+      document.getElementById("loginBox").style.display = "block";
+    }
+
+    const form = document.getElementById('recipeForm');
+    const recipeList = document.getElementById('recipeList');
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const title = document.getElementById('title').value;
+      const ingredients = document.getElementById('ingredients').value;
+      const steps = document.getElementById('steps').value;
+      const newRecipe = document.createElement('div');
+      newRecipe.classList.add('recipe');
+      newRecipe.innerHTML = `<h3>${title}</h3><p><strong>Ingredients:</strong> ${ingredients}</p><p><strong>Steps:</strong> ${steps}</p>`;
+      recipeList.appendChild(newRecipe);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
